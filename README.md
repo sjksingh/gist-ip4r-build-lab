@@ -1,6 +1,8 @@
 # gist-ip4r-build-lab
 
-Companion lab for the Medium post **"Our Nightly GiST Index Step Took 3.5 Hours. Here's What Each Fix Actually Buys"** (link added after publishing).
+Companion lab for the Medium post **[Our Nightly GiST Index Step Took 3.5 Hours. Here's What Each Fix Actually Buys](https://medium.com/@sjksingh/our-nightly-gist-index-step-took-3-5-hours-heres-what-each-fix-actually-buys-3b4195be3b6a)**.
+
+![Short answer](images/tbl-1.png)
 
 It measures every lever for a slow GiST build on single-IP rows (`ip4r`): `maintenance_work_mem`, `buffering`, pre-sorted input, `int8range` (PostgreSQL 18 sorted build), and a plain B-tree, plus the query latency of each index.
 
