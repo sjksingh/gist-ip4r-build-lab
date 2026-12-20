@@ -1,0 +1,172 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+DROP TABLE
+SELECT 1000
+ANALYZE
+ANALYZE
+== shape gist
+== plans
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=3062 read=970
+   ->  Nested Loop (actual rows=1000.00 loops=1)
+         Buffers: shared hit=3062 read=970
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=8
+         ->  Index Scan using t_ip_gist on t (actual rows=1.00 loops=1000)
+               Index Cond: (iprange(ip_address) = iprange(p.ip))
+               Index Searches: 1000
+               Buffers: shared hit=3054 read=970
+ Planning:
+   Buffers: shared hit=104 read=3 dirtied=4
+ Planning Time: 2.652 ms
+ Execution Time: 65.875 ms
+(14 rows)
+
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=4042 read=1240
+   ->  Nested Loop (actual rows=2270.00 loops=1)
+         Buffers: shared hit=4042 read=1240
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=8
+         ->  Index Scan using t_ip_gist on t (actual rows=2.27 loops=1000)
+               Index Cond: (iprange(ip_address) && iprange(p.cidr))
+               Index Searches: 1000
+               Buffers: shared hit=4034 read=1240
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.127 ms
+ Execution Time: 177.903 ms
+(14 rows)
+
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=5922 read=118662
+   ->  Gather (actual rows=1.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5922 read=118662
+         ->  Parallel Seq Scan on t (actual rows=0.33 loops=3)
+               Filter: (ip_address = '239.17.71.64'::ip4r)
+               Rows Removed by Filter: 3333333
+               Buffers: shared hit=5922 read=118662
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.089 ms
+ Execution Time: 750.715 ms
+(14 rows)
+
+== results (row counts must match across shapes)
+ count 
+-------
+  1000
+(1 row)
+
+ count 
+-------
+  2270
+(1 row)
+
+ count 
+-------
+     1
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+  1000
+(1 row)
+
+Time: 49.870 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 48.328 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 51.099 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 48.074 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 47.983 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 85.198 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 83.786 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 83.372 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 94.061 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 88.892 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 460.948 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 441.283 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 441.771 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 432.490 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 474.623 ms

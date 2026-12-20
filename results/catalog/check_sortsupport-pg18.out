@@ -1,0 +1,33 @@
+debconf: delaying package configuration, since apt-utils is not installed
+PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+== t_ip_gist
+     opcname      | amprocnum |     amproc      
+------------------+-----------+-----------------
+ gist_iprange_ops |         1 | gipr_consistent
+ gist_iprange_ops |         2 | gipr_union
+ gist_iprange_ops |         3 | gipr_compress
+ gist_iprange_ops |         4 | gipr_decompress
+ gist_iprange_ops |         5 | gipr_penalty
+ gist_iprange_ops |         6 | gipr_picksplit
+ gist_iprange_ops |         7 | gipr_same
+ gist_iprange_ops |         9 | gipr_fetch
+(8 rows)
+
+== t_ip_rng
+  opcname  | amprocnum |            amproc             
+-----------+-----------+-------------------------------
+ range_ops |         1 | range_gist_consistent
+ range_ops |         2 | range_gist_union
+ range_ops |         5 | range_gist_penalty
+ range_ops |         6 | range_gist_picksplit
+ range_ops |         7 | range_gist_same
+ range_ops |        11 | range_sortsupport
+ range_ops |        12 | gist_translate_cmptype_common
+(7 rows)
+
+== t_ip_bt
+    opcname     | amprocnum |  amproc  
+----------------+-----------+----------
+ btree_ip4r_ops |         1 | ip4r_cmp
+(1 row)
+

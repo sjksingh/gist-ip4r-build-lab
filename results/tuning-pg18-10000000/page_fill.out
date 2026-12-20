@@ -1,0 +1,19 @@
+Pager usage is off.
+CREATE EXTENSION
+psql:/page_fill.sql:7: NOTICE:  table "ts" does not exist, skipping
+DROP TABLE
+SELECT 10000000
+VACUUM
+DROP INDEX
+Timing is on.
+CREATE INDEX
+Time: 147678.400 ms (02:27.678)
+CREATE INDEX
+Time: 179673.667 ms (02:59.674)
+Timing is off.
+   index    | leaf_pages | avg_leaf_fill_pct | median_leaf_fill_pct | index_size 
+------------+------------+-------------------+----------------------+------------
+ t_ip_gist  |      65536 |              52.4 |                 52.6 | 514 MB
+ ts_ip_gist |      76480 |              44.9 |                 45.0 | 602 MB
+(2 rows)
+

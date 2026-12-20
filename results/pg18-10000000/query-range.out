@@ -1,0 +1,172 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+DROP TABLE
+SELECT 1000
+ANALYZE
+ANALYZE
+== shape range
+== plans
+                                                                                    QUERY PLAN                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=1846 read=2162
+   ->  Nested Loop (actual rows=1000.00 loops=1)
+         Buffers: shared hit=1846 read=2162
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=8
+         ->  Index Scan using t_ip_rng on t (actual rows=1.00 loops=1000)
+               Index Cond: (int8range((lower(ip_address))::bigint, (upper(ip_address))::bigint, '[]'::text) = int8range((lower(p.ip))::bigint, (upper(p.ip))::bigint, '[]'::text))
+               Index Searches: 1000
+               Buffers: shared hit=1838 read=2162
+ Planning:
+   Buffers: shared hit=168 read=1
+ Planning Time: 0.503 ms
+ Execution Time: 71.490 ms
+(14 rows)
+
+                                                                                       QUERY PLAN                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=4037 read=1248
+   ->  Nested Loop (actual rows=2270.00 loops=1)
+         Buffers: shared hit=4037 read=1248
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=8
+         ->  Index Scan using t_ip_rng on t (actual rows=2.27 loops=1000)
+               Index Cond: (int8range((lower(ip_address))::bigint, (upper(ip_address))::bigint, '[]'::text) && int8range((lower(p.cidr))::bigint, (upper(p.cidr))::bigint, '[]'::text))
+               Index Searches: 1000
+               Buffers: shared hit=4029 read=1248
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.111 ms
+ Execution Time: 196.443 ms
+(14 rows)
+
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=5921 read=118663
+   ->  Gather (actual rows=1.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=5921 read=118663
+         ->  Parallel Seq Scan on t (actual rows=0.33 loops=3)
+               Filter: (ip_address = '239.17.71.64'::ip4r)
+               Rows Removed by Filter: 3333333
+               Buffers: shared hit=5921 read=118663
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.071 ms
+ Execution Time: 439.475 ms
+(14 rows)
+
+== results (row counts must match across shapes)
+ count 
+-------
+  1000
+(1 row)
+
+ count 
+-------
+  2270
+(1 row)
+
+ count 
+-------
+     1
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+  1000
+(1 row)
+
+Time: 57.004 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 55.860 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 56.395 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 56.587 ms
+ count 
+-------
+  1000
+(1 row)
+
+Time: 56.786 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 112.141 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 110.859 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 111.707 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 110.803 ms
+ count 
+-------
+  2270
+(1 row)
+
+Time: 132.676 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 514.112 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 436.417 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 417.726 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 453.660 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 501.319 ms

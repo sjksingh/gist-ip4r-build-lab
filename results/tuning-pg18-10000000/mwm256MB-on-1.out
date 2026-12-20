@@ -1,0 +1,12 @@
+DROP INDEX
+CHECKPOINT
+SET
+Timing is on.
+CREATE INDEX
+Time: 125838.199 ms (02:05.838)
+  mwm  | index_bytes 
+-------+-------------
+ 256MB |   538976256
+(1 row)
+
+Time: 0.576 ms
